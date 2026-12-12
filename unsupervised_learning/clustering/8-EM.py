@@ -32,8 +32,8 @@ def expectation_maximization(X, k, iterations=1000, tol=1e-5,
         return None, None, None, None, None
 
     if verbose:
-        print("Log Likelihood after 0 iterations: {:.5f}".format(
-            log_likelihood))
+        print("Log Likelihood after 0 iterations: {}".format(
+            round(log_likelihood, 5)))
 
     for i in range(1, iterations + 1):
         pi_new, m_new, S_new = maximization(X, g)
@@ -47,8 +47,8 @@ def expectation_maximization(X, k, iterations=1000, tol=1e-5,
         pi, m, S, g = pi_new, m_new, S_new, g_new
         log_likelihood = new_log_likelihood
         if verbose and (i % 10 == 0 or converged or i == iterations):
-            print("Log Likelihood after {} iterations: {:.5f}".format(
-                i, log_likelihood))
+            print("Log Likelihood after {} iterations: {}".format(
+                i, round(log_likelihood, 5)))
         if converged:
             break
 
