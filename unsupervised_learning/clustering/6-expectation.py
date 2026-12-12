@@ -7,7 +7,7 @@ pdf = __import__('5-pdf').pdf
 
 
 def expectation(X, pi, m, S):
-    """Calculate posterior probabilities and log likelihood."""
+    """Calculate posterior probabilities and total log likelihood."""
     if type(X) is not np.ndarray or X.ndim != 2:
         return None, None
     if type(pi) is not np.ndarray or pi.ndim != 1:
@@ -36,7 +36,7 @@ def expectation(X, pi, m, S):
             return None, None
         weighted_pdfs[i] = pi[i] * cluster_pdf
 
-    likelihoods = np.sum(weighted_pdfs, axis=0)
-    g = weighted_pdfs / likelihoods
-    l = np.sum(np.log(likelihoods))
-    return g, l
+    mixture_density = np.sum(weighted_pdfs, axis=0)
+    g = weighted_pdfs / mixture_density
+    log_likelihood = np.sum(np.log(mixture_density))
+    return g, log_likelihood
