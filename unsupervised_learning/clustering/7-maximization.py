@@ -14,6 +14,11 @@ def maximization(X, g):
     k, g_n = g.shape
     if n == 0 or d == 0 or k == 0 or g_n != n:
         return None, None, None
+    if not np.all(np.isfinite(X)) or not np.all(np.isfinite(g)):
+        return None, None, None
+    if np.any(g < 0) or np.any(g > 1) or \
+            not np.allclose(np.sum(g, axis=0), 1):
+        return None, None, None
 
     nk = np.sum(g, axis=1)
     if np.any(nk == 0):
