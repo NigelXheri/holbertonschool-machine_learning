@@ -12,7 +12,13 @@ def agglomerative(X, dist):
         linkage, t=dist, criterion='distance')
 
     plt.figure()
-    scipy.cluster.hierarchy.dendrogram(linkage, color_threshold=dist)
+    scipy.cluster.hierarchy.set_link_color_palette(
+        ['g', 'r', 'c', 'm', 'y', 'k'])
+    try:
+        scipy.cluster.hierarchy.dendrogram(
+            linkage, color_threshold=dist, above_threshold_color='b')
+    finally:
+        scipy.cluster.hierarchy.set_link_color_palette(None)
     plt.show()
 
     return clusters
