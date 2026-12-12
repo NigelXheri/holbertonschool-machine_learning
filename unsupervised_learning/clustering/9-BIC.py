@@ -21,7 +21,7 @@ def BIC(X, kmin=1, kmax=None, iterations=1000, tol=1e-5, verbose=False):
         return None, None, None, None
     if type(iterations) is not int or iterations <= 0:
         return None, None, None, None
-    if type(tol) not in (float, int) or tol < 0:
+    if type(tol) is not float or not np.isfinite(tol) or tol < 0:
         return None, None, None, None
     if type(verbose) is not bool:
         return None, None, None, None
