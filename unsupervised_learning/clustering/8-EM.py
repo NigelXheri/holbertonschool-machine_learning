@@ -27,26 +27,29 @@ def expectation_maximization(X, k, iterations=1000, tol=1e-5,
     pi, m, S = initialize(X, k)
     if pi is None or m is None or S is None:
         return None, None, None, None, None
-    g, l = expectation(X, pi, m, S)
-    if g is None or l is None:
+    g, log_likelihood = expectation(X, pi, m, S)
+    if g is None or log_likelihood is None:
         return None, None, None, None, None
 
     if verbose:
-        print("Log Likelihood after 0 iterations: {:.5f}".format(l))
+        print("Log Likelihood after 0 iterations: {:.5f}".format(
+            log_likelihood))
 
     for i in range(1, iterations + 1):
         pi_new, m_new, S_new = maximization(X, g)
         if pi_new is None or m_new is None or S_new is None:
             return None, None, None, None, None
-        g_new, l_new = expectation(X, pi_new, m_new, S_new)
-        if g_new is None or l_new is None:
+        g_new, new_log_likelihood = expectation(X, pi_new, m_new, S_new)
+        if g_new is None or new_log_likelihood is None:
             return None, None, None, None, None
 
-        converged = abs(l_new - l) <= tol
-        pi, m, S, g, l = pi_new, m_new, S_new, g_new, l_new
+        converged = abs(new_log_likelihood - log_likelihood) <= tol
+        pi, m, S, g = pi_new, m_new, S_new, g_new
+        log_likelihood = new_log_likelihood
         if verbose and (i % 10 == 0 or converged or i == iterations):
-            print("Log Likelihood after {} iterations: {:.5f}".format(i, l))
+            print("Log Likelihood after {} iterations: {:.5f}".format(
+                i, log_likelihood))
         if converged:
             break
 
-    return pi, m, S, g, l
+    return pi, m, S, g, log_likelihood
