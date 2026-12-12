@@ -32,18 +32,19 @@ def BIC(X, kmin=1, kmax=None, iterations=1000, tol=1e-5, verbose=False):
     best_k = None
     best_result = None
     best_bic = np.inf
-    parameter_count = d + d * (d + 1) // 2 + 1
+    covariance_parameters = d * (d + 1) // 2
 
     for index, k in enumerate(range(kmin, kmax + 1)):
         result = expectation_maximization(
             X, k, iterations=iterations, tol=tol, verbose=verbose)
-        if result is None or len(result) < 5:
+        if type(result) is not tuple or len(result) != 5:
             return None, None, None, None
         pi, m, S, _, likelihood = result
         if pi is None or m is None or S is None or likelihood is None:
             return None, None, None, None
         likelihoods[index] = likelihood
-        bic = (k * parameter_count - 1) * np.log(n) - 2 * likelihood
+        parameter_count = (k - 1) + k * d + k * covariance_parameters
+        bic = parameter_count * np.log(n) - 2 * likelihood
         bics[index] = bic
         if bic < best_bic:
             best_k = k
